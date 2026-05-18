@@ -1,0 +1,32 @@
+{
+  "repo": "decision-inspector-local",
+  "package": "decision_inspector_local",
+  "cli": "decision-inspector",
+  "company": "Hightouch",
+  "title": "Decision Inspector Local",
+  "tagline": "Offline AI-decisioning policy and uplift inspector for lifecycle marketing agents.",
+  "problem": "AI decisioning needs causal and policy evidence for why a customer received a message, channel, offer, or suppression.",
+  "project": "Decision Inspector",
+  "plan_slug": "hightouch-io",
+  "scenario": "customer decision",
+  "fixture_count": 200,
+  "clean_count": 55,
+  "metrics": [
+    "uplift_consistency",
+    "frequency_policy",
+    "holdout_integrity",
+    "explanation_completeness"
+  ],
+  "failure_modes": [
+    "over_messaging",
+    "holdout_contamination",
+    "negative_uplift",
+    "channel_policy_violation"
+  ],
+  "wow": "A per-customer decision receipt decomposes uplift, fatigue, holdout, and policy constraints before send.",
+  "sources": [
+    "https://hightouch.com/blog/what-is-ai-decisioning-what-does-hightouch-do",
+    "https://hightouch.com/platform/ai-decisioning/us",
+    "https://themartechsummit.com/wp-content/uploads/2025/10/AID-Industry-Whitepaper-hightouch.pdf"
+  ]
+}
