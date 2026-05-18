@@ -2,35 +2,20 @@
 
 Offline AI-decisioning policy and uplift inspector for lifecycle marketing agents.
 
-This is a local-first, synthetic-data prototype inspired by a company-specific project plan for **Hightouch**. It is built to demonstrate the engineering shape of `Decision Inspector` without private data, credentials, external APIs, or hosted services.
+`Decision Inspector Local` is framed as an engineering instrument rather than a pitch deck: generate cases, break them, score them, and inspect the evidence.
 
-## Why it matters
+## Why this exists
 
-AI decisioning needs causal and policy evidence for why a customer received a message, channel, offer, or suppression.
+Offline AI-decisioning policy and uplift inspector for lifecycle marketing agents.
 
-## What it does
+## System behavior
 
-- Generates deterministic synthetic `customer decision` scenarios.
-- Scores each scenario against domain-specific quality gates.
-- Produces evidence-backed findings for realistic failure modes.
-- Writes a static dashboard, JSON reports, benchmark output, and a portable demo pack.
-- Exposes a JSONL tool loop for local agent integration.
+- Creates a clean/degraded `customer decision` corpus sized for local iteration: 200 cases.
+- Uses `uplift_consistency`, `frequency_policy`, `holdout_integrity`, and `explanation_completeness` to explain why a run passed, failed, or needs inspection.
+- Turns `over_messaging`, `holdout_contamination`, `negative_uplift`, and `channel_policy_violation` into executable cases with visible evidence trails.
+- Carries the same `Decision Inspector` result through JSON, dashboard, benchmark, and demo-pack outputs.
 
-## Metrics
-
-- `uplift_consistency`
-- `frequency_policy`
-- `holdout_integrity`
-- `explanation_completeness`
-
-## Failure modes
-
-- `over_messaging`
-- `holdout_contamination`
-- `negative_uplift`
-- `channel_policy_violation`
-
-## Quickstart
+## Runbook
 
 ```bash
 uv sync --extra dev
@@ -42,7 +27,7 @@ uv run decision-inspector benchmark --iterations 100
 uv run decision-inspector export-demo-pack
 ```
 
-## Expected outputs
+## Inspection points
 
 - `data/scenarios.json`
 - `outputs/summary.json`
@@ -52,7 +37,7 @@ uv run decision-inspector export-demo-pack
 - `outputs/benchmark.json`
 - `outputs/demo-pack.zip`
 
-## Validation
+## Verification
 
 ```bash
 uv run ruff check .
@@ -62,6 +47,6 @@ uv run decision-inspector verify
 uv run decision-inspector benchmark --iterations 100
 ```
 
-## Demo hook
+## Privacy model
 
-A per-customer decision receipt decomposes uplift, fatigue, holdout, and policy constraints before send.
+`Decision Inspector Local` is built for local reproduction: deterministic inputs enter the run, deterministic evidence comes out, and private data stays outside the repo.
